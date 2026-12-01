@@ -1,0 +1,46 @@
+# 판정·안전 기준 (초안 값: 장비로 확인한 뒤 v1에서 고정, 바꾸면 mission_spec 변경 이력에 적는다)
+task_manager:
+  ros__parameters:
+    max_reobserve: 2       # 대상 판단 재관측
+    max_grasp_retry: 2     # 집기 자동 재시도
+    service_timeout: 30.0
+    nav_timeout: 120.0
+
+object_segmenter:
+  ros__parameters:
+    base_frame: base_link
+    workspace:             # 분할할 영역 (base_link 기준 m)
+      x: [0.10, 0.65]      # 관측 위치에서 받침대(약 0.45 m 앞)까지 포함
+      y: [-0.20, 0.20]
+      z: [-0.05, 0.25]
+    min_points: 100        # 이보다 점이 적은 조각은 버린다
+    max_object_size: 0.15  # 이보다 넓은 덩어리는 받침대로 보고 윗면 위만 다시 나눈다 [m]
+    min_object_height: 0.05  # 이보다 낮은 덩어리는 버린다 (받침대 모서리 띠 등) [m]
+    depth_ok_points: 150   # 이보다 점이 적으면 depth 불충분
+    min_fill: 0.35         # 후보 영역 중 depth 측정 비율 하한. 낮으면 투명 물체로 보고 집지 않음 (투명 컵 17%, 종이 감은 컵 57%)
+    fresh_timeout: 5.0     # 요청 뒤 새 depth 영상을 기다리는 시간 [s] (없으면 실패, 오래된 영상 금지; 6 fps에서 최대 끊김 2 s)
+
+vlm_selector:
+  ros__parameters:
+    max_grasp_width: 0.07  # 그리퍼로 집을 수 있는 최대 폭 [m]
+
+vla_adapter:
+  ros__parameters:
+    workspace:
+      x: [0.15, 0.30]
+      y_abs: 0.12
+      z: [0.02, 0.15]
+    max_step: 0.02             # 1스텝 이동량 [m]
+    max_target_distance: 0.05  # 최종 접근점과 3D 추정 위치 차이 [m]
+
+arm_controller_bridge:
+  ros__parameters:
+    approach: ik           # ik | vla (vla 접근은 미구현)
+    dry_run: true          # true: 계획만 로그로 남기고 차체·팔을 움직이지 않음. 확인 후 false로
+    observe_x: 0.40        # 차체 전진 후 다시 볼 때 물체 축까지 거리 [m]
+    max_drive: 0.8         # 한 번에 움직일 최대 거리 [m]
+    drive_speed: 0.05      # [m/s]
+    turn_speed: 0.3        # [rad/s]
+    standoff: 0.03         # 접근점: 옆면에서 띄우는 거리 [m]
+    lift: 0.06             # 잡은 뒤 들어 올리는 높이 [m]
+    inspect_pause: 0.0     # >0이면 그리퍼를 연 채 잡기 점에서 이만큼 멈춤 [s] (정렬 눈으로 확인용)

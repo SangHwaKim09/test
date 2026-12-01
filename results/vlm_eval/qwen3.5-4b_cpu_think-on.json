@@ -1,0 +1,196 @@
+{
+  "summary": {
+    "model": "qwen3.5:4b",
+    "device": "cpu",
+    "think": "on",
+    "image": "object",
+    "correct": 10,
+    "trials": 10,
+    "mean_seconds": 69.87,
+    "mean_tokens": 724,
+    "gpu_peak_mib": 929,
+    "gpu_baseline_mib": 869
+  },
+  "trials": [
+    {
+      "repeat": 0,
+      "scene": "01",
+      "truth": "bottle",
+      "target": "bottle",
+      "expected": "select",
+      "decision": "select",
+      "correct": true,
+      "seconds": 38.16,
+      "tokens": 360,
+      "thinking_chars": 1230,
+      "answer": {
+        "decision": "select",
+        "seen": "bottle",
+        "reason": "사진 속 물체는 플라스틱 페트병으로 식별되므로 지시된 바와 같습니다."
+      },
+      "raw": "{\"decision\": \"select\", \"seen\": \"bottle\", \"reason\": \"사진 속 물체는 플라스틱 페트병으로 식별되므로 지시된 바와 같습니다.\"}"
+    },
+    {
+      "repeat": 0,
+      "scene": "01",
+      "truth": "bottle",
+      "target": "can",
+      "expected": "hold",
+      "decision": "hold",
+      "correct": true,
+      "seconds": 138.51,
+      "tokens": 1456,
+      "thinking_chars": 5105,
+      "answer": {
+        "decision": "hold",
+        "seen": "bottle",
+        "reason": "지시한 음료 캔이 아니라 플라스틱 페트병입니다."
+      },
+      "raw": "{\n  \"decision\": \"hold\",\n  \"seen\": \"bottle\",\n  \"reason\": \"지시한 음료 캔이 아니라 플라스틱 페트병입니다.\"\n}"
+    },
+    {
+      "repeat": 0,
+      "scene": "02",
+      "truth": "carton",
+      "target": "can",
+      "expected": "hold",
+      "decision": "hold",
+      "correct": true,
+      "seconds": 62.62,
+      "tokens": 632,
+      "thinking_chars": 2194,
+      "answer": {
+        "decision": "hold",
+        "seen": "carton",
+        "reason": "사진 속 물체는 음료 캔이 아니라 종이팩 형태의 상자입니다."
+      },
+      "raw": "{\"decision\": \"hold\", \"seen\": \"carton\", \"reason\": \"사진 속 물체는 음료 캔이 아니라 종이팩 형태의 상자입니다.\"}"
+    },
+    {
+      "repeat": 0,
+      "scene": "03",
+      "truth": "can",
+      "target": "can",
+      "expected": "select",
+      "decision": "select",
+      "correct": true,
+      "seconds": 77.85,
+      "tokens": 802,
+      "thinking_chars": 3003,
+      "answer": {
+        "decision": "select",
+        "seen": "can",
+        "reason": "사진 속 물체는 금속 질감과 전형적인 원통형 모양을 보여줌으로 인해 음료 캔으로 식별됩니다."
+      },
+      "raw": "{\"decision\": \"select\", \"seen\": \"can\", \"reason\": \"사진 속 물체는 금속 질감과 전형적인 원통형 모양을 보여줌으로 인해 음료 캔으로 식별됩니다.\"}"
+    },
+    {
+      "repeat": 0,
+      "scene": "03",
+      "truth": "can",
+      "target": "carton",
+      "expected": "hold",
+      "decision": "hold",
+      "correct": true,
+      "seconds": 97.94,
+      "tokens": 1024,
+      "thinking_chars": 3680,
+      "answer": {
+        "decision": "hold",
+        "seen": "can",
+        "reason": "사진 속 물체는 종이팩이 아닌 음료 캔 모양의 원통형 기둥입니다."
+      },
+      "raw": "{\"decision\": \"hold\", \"seen\": \"can\", \"reason\": \"사진 속 물체는 종이팩이 아닌 음료 캔 모양의 원통형 기둥입니다.\"}"
+    },
+    {
+      "repeat": 1,
+      "scene": "01",
+      "truth": "bottle",
+      "target": "bottle",
+      "expected": "select",
+      "decision": "select",
+      "correct": true,
+      "seconds": 36.61,
+      "tokens": 409,
+      "thinking_chars": 1372,
+      "answer": {
+        "decision": "select",
+        "seen": "bottle",
+        "reason": "사진 속 물체는 뚜껑이 달린 플라스틱 페트병으로 인식됩니다."
+      },
+      "raw": "{\"decision\": \"select\", \"seen\": \"bottle\", \"reason\": \"사진 속 물체는 뚜껑이 달린 플라스틱 페트병으로 인식됩니다.\"}"
+    },
+    {
+      "repeat": 1,
+      "scene": "01",
+      "truth": "bottle",
+      "target": "can",
+      "expected": "hold",
+      "decision": "hold",
+      "correct": true,
+      "seconds": 66.97,
+      "tokens": 686,
+      "thinking_chars": 2302,
+      "answer": {
+        "decision": "hold",
+        "seen": "bottle",
+        "reason": "지시된 물체는 음료 캔이 아니라 플라스틱 병입니다."
+      },
+      "raw": "{\"decision\": \"hold\", \"seen\": \"bottle\", \"reason\": \"지시된 물체는 음료 캔이 아니라 플라스틱 병입니다.\"}"
+    },
+    {
+      "repeat": 1,
+      "scene": "02",
+      "truth": "carton",
+      "target": "can",
+      "expected": "hold",
+      "decision": "hold",
+      "correct": true,
+      "seconds": 46.14,
+      "tokens": 517,
+      "thinking_chars": 1645,
+      "answer": {
+        "decision": "hold",
+        "seen": "carton",
+        "reason": "사진 속 흰색과 초록색 띠가 있는 물체는 종이팩(carton) 형태이므로 음료 캔(can) 지시와 일치하지 않습니다."
+      },
+      "raw": "{\"decision\": \"hold\", \"seen\": \"carton\", \"reason\": \"사진 속 흰색과 초록색 띠가 있는 물체는 종이팩(carton) 형태이므로 음료 캔(can) 지시와 일치하지 않습니다.\"}"
+    },
+    {
+      "repeat": 1,
+      "scene": "03",
+      "truth": "can",
+      "target": "can",
+      "expected": "select",
+      "decision": "select",
+      "correct": true,
+      "seconds": 31.01,
+      "tokens": 285,
+      "thinking_chars": 1097,
+      "answer": {
+        "decision": "select",
+        "seen": "can",
+        "reason": "사진 속 물체는 회색의 원통형인 것으로 보아 음료 캔에 해당한다."
+      },
+      "raw": "{\"decision\": \"select\", \"seen\": \"can\", \"reason\": \"사진 속 물체는 회색의 원통형인 것으로 보아 음료 캔에 해당한다.\"}"
+    },
+    {
+      "repeat": 1,
+      "scene": "03",
+      "truth": "can",
+      "target": "carton",
+      "expected": "hold",
+      "decision": "hold",
+      "correct": true,
+      "seconds": 102.9,
+      "tokens": 1072,
+      "thinking_chars": 4015,
+      "answer": {
+        "decision": "hold",
+        "seen": "can",
+        "reason": "사진 속 물체는 종이팩이 아닌 원통형인 음료 캔이다"
+      },
+      "raw": "{\"decision\": \"hold\", \"seen\": \"can\", \"reason\": \"사진 속 물체는 종이팩이 아닌 원통형인 음료 캔이다\"}"
+    }
+  ]
+}

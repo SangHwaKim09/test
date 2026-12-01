@@ -1,0 +1,14 @@
+# 공통 맵 좌표 [x, y, yaw(rad)] (원점 = 왼쪽 아래 외벽 기둥, docs/map/common_map.png)
+# 받침대·수거함 위치는 recycle_simulation/assets/README.md. 접근점은 초안 값
+task_manager:
+  ros__parameters:
+    spaces: [space1, space2, space3]   # 이 순서로 찾아간다
+    waypoints:
+      # 받침대 중심에서 태그 면 쪽으로 0.45 m, 받침대를 바라보게 (관측 위치, 태그 전체가 보임)
+      space1: [1.15, 5.65, 3.1416]     # 받침대 (0.70, 5.65), 태그 면 +X
+      space2: [3.73, 5.05, 1.5708]     # 받침대 (3.73, 5.50), 태그 면 -Y
+      space3: [3.30, 0.75, 0.0]        # 받침대 (3.75, 0.75), 태그 면 -X
+      # 수거함 앞 턱(+X)에서 약 0.25 m, 수거함을 바라보게
+      bin_can: [0.58, 2.90, 3.1416]
+      bin_pet: [0.58, 2.40, 3.1416]
+      bin_paper: [0.58, 1.90, 3.1416]

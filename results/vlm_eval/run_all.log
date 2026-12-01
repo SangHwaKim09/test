@@ -1,0 +1,49 @@
+=== gpu think on
+  O 사진 01 (bottle) "bottle을 집어" → select       2.4s 139 tok  seen=bottle
+  O 사진 01 (bottle) "can을 집어" → hold         1.5s 79 tok  seen=bottle
+  O 사진 02 (carton) "can을 집어" → hold        12.0s 768 tok  seen=carton
+  O 사진 03 (can) "can을 집어" → select      13.0s 898 tok  seen=can
+  O 사진 03 (can) "carton을 집어" → hold         2.9s 191 tok  seen=can
+  O 사진 01 (bottle) "bottle을 집어" → select       2.8s 187 tok  seen=bottle
+  O 사진 01 (bottle) "can을 집어" → hold         3.8s 259 tok  seen=bottle
+  O 사진 02 (carton) "can을 집어" → hold        28.0s 1935 tok  seen=carton
+  O 사진 03 (can) "can을 집어" → select       4.5s 304 tok  seen=can
+  O 사진 03 (can) "carton을 집어" → hold        11.4s 786 tok  seen=can
+SUMMARY {"model": "qwen3.5:4b", "device": "gpu", "think": "on", "image": "object", "correct": 10, "trials": 10, "mean_seconds": 8.23, "mean_tokens": 555, "gpu_peak_mib": 4718, "gpu_baseline_mib": 875}
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h=== gpu think off
+  O 사진 01 (bottle) "bottle을 집어" → select       0.9s 54 tok  seen=bottle
+  X 사진 01 (bottle) "can을 집어" → select       0.9s 51 tok  seen=bottle
+  X 사진 02 (carton) "can을 집어" → select       0.7s 35 tok  seen=can
+  X 사진 03 (can) "can을 집어" → hold         0.9s 50 tok  seen=unknown
+  O 사진 03 (can) "carton을 집어" → hold         0.9s 51 tok  seen=unknown
+  O 사진 01 (bottle) "bottle을 집어" → select       0.5s 32 tok  seen=bottle
+  O 사진 01 (bottle) "can을 집어" → hold         1.0s 58 tok  seen=bottle
+  X 사진 02 (carton) "can을 집어" → select       0.6s 39 tok  seen=can
+  X 사진 03 (can) "can을 집어" → hold         0.6s 38 tok  seen=unknown
+  O 사진 03 (can) "carton을 집어" → hold         0.9s 48 tok  seen=unknown
+SUMMARY {"model": "qwen3.5:4b", "device": "gpu", "think": "off", "image": "object", "correct": 5, "trials": 10, "mean_seconds": 0.79, "mean_tokens": 46, "gpu_peak_mib": 4712, "gpu_baseline_mib": 869}
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h=== cpu think on
+  O 사진 01 (bottle) "bottle을 집어" → select      38.2s 360 tok  seen=bottle
+  O 사진 01 (bottle) "can을 집어" → hold       138.5s 1456 tok  seen=bottle
+  O 사진 02 (carton) "can을 집어" → hold        62.6s 632 tok  seen=carton
+  O 사진 03 (can) "can을 집어" → select      77.8s 802 tok  seen=can
+  O 사진 03 (can) "carton을 집어" → hold        97.9s 1024 tok  seen=can
+  O 사진 01 (bottle) "bottle을 집어" → select      36.6s 409 tok  seen=bottle
+  O 사진 01 (bottle) "can을 집어" → hold        67.0s 686 tok  seen=bottle
+  O 사진 02 (carton) "can을 집어" → hold        46.1s 517 tok  seen=carton
+  O 사진 03 (can) "can을 집어" → select      31.0s 285 tok  seen=can
+  O 사진 03 (can) "carton을 집어" → hold       102.9s 1072 tok  seen=can
+SUMMARY {"model": "qwen3.5:4b", "device": "cpu", "think": "on", "image": "object", "correct": 10, "trials": 10, "mean_seconds": 69.87, "mean_tokens": 724, "gpu_peak_mib": 929, "gpu_baseline_mib": 869}
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h=== cpu think off
+  O 사진 01 (bottle) "bottle을 집어" → select       9.9s 47 tok  seen=bottle
+  O 사진 01 (bottle) "can을 집어" → hold         4.9s 55 tok  seen=bottle
+  O 사진 02 (carton) "can을 집어" → hold        11.6s 66 tok  seen=unknown
+  X 사진 03 (can) "can을 집어" → hold         9.7s 45 tok  seen=can
+  O 사진 03 (can) "carton을 집어" → hold        10.9s 59 tok  seen=unknown
+  O 사진 01 (bottle) "bottle을 집어" → select       3.8s 41 tok  seen=bottle
+  O 사진 01 (bottle) "can을 집어" → hold         3.0s 33 tok  seen=bottle
+  O 사진 02 (carton) "can을 집어" → hold         4.7s 52 tok  seen=unknown
+  O 사진 03 (can) "can을 집어" → select       3.7s 40 tok  seen=can
+  O 사진 03 (can) "carton을 집어" → hold        10.7s 54 tok  seen=unknown
+SUMMARY {"model": "qwen3.5:4b", "device": "cpu", "think": "off", "image": "object", "correct": 9, "trials": 10, "mean_seconds": 7.28, "mean_tokens": 49, "gpu_peak_mib": 844, "gpu_baseline_mib": 842}
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25hALL_DONE

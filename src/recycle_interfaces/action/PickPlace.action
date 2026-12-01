@@ -1,0 +1,10 @@
+# 집기(pick) 또는 놓기(place) 한 동작
+string run_id
+string mode                                  # pick | place
+recycle_interfaces/ObjectCandidate target    # pick일 때 대상
+string bin_id                                # place일 때 수거함
+---
+bool success
+string reject_reason
+---
+string stage

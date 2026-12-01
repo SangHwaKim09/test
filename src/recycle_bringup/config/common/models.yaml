@@ -1,0 +1,14 @@
+# 모델 이름·프롬프트 버전 (회차 기록에 함께 남긴다)
+# qwen3.5:4b = Ollama 태그 ID d8b0f5e9760c, Qwen/Qwen3.5-4B, 4.2B, GGUF Q4_K_M + 비전 projector(CLIP 334M)
+#   (받은 날 2026-11-30, Ollama 0.40.16). 같은 결과를 내려면 `ollama list`의 ID가 같은지 확인한다
+command_parser:
+  ros__parameters:
+    ollama_host: http://localhost:11434
+    llm_model: qwen3.5:4b      # 11-30 명령 10문장 10/10 (GPU 0.6 s, CPU 6 s)
+
+vlm_selector:
+  ros__parameters:
+    ollama_host: http://localhost:11434
+    vlm_model: qwen3.5:4b      # 비전 지원. 단 11-30 Isaac 영상 0/15 → 미확정 (gemma4:12b는 pet만 맞힘)
+    prompt_version: select_v2  # recycle_perception/prompts/<버전>.txt (v2: pet = 플라스틱 컵·용기 포함, 12-01)
+# ollama_num_gpu(-1 자동, 0 = CPU만)는 mission.launch.py의 llm_cpu 인자가 정한다

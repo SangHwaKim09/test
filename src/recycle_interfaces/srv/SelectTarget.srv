@@ -1,0 +1,10 @@
+# 후보 중 지시에 맞는 물체 하나를 고르거나 보류한다
+string run_id
+string target                                  # can | pet | carton | all
+recycle_interfaces/ObjectCandidate[] candidates
+---
+string decision      # select | hold
+int32 candidate_id
+string label
+string reason
+string raw_output    # VLM 원출력

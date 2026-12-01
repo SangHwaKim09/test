@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 실물(와이파이) 전용: ROS_STATIC_PEERS로 상대 PC/Pi의 참여자 번호 0~31까지 연결을 시도한다 (기본 4).
+     노트북에서 ROS 프로세스가 4개를 넘으면 일부 노드가 Pi 토픽을 못 받는 문제를 막는다. -->
+<dds xmlns="http://www.eprosima.com">
+  <profiles>
+    <transport_descriptors>
+      <transport_descriptor>
+        <transport_id>udp_peers</transport_id>
+        <type>UDPv4</type>
+        <maxInitialPeersRange>32</maxInitialPeersRange>
+      </transport_descriptor>
+      <transport_descriptor>
+        <transport_id>shm</transport_id>
+        <type>SHM</type>
+        <!-- 640x480 depth(614 KB)·컬러(921 KB)가 기본 512 KB를 넘어 느린 경로로 가지 않게 -->
+        <segment_size>8388608</segment_size>
+      </transport_descriptor>
+    </transport_descriptors>
+    <participant profile_name="wifi_static_peers" is_default_profile="true">
+      <rtps>
+        <userTransports>
+          <transport_id>udp_peers</transport_id>
+          <transport_id>shm</transport_id>
+        </userTransports>
+        <useBuiltinTransports>false</useBuiltinTransports>
+      </rtps>
+    </participant>
+  </profiles>
+</dds>

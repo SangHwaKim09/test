@@ -1,0 +1,11 @@
+{
+  "item": "carton",
+  "instruction": "Pick up the paper carton and place it on the green square.",
+  "min_gap_m": -0.0066,
+  "first_within_2cm_step": 12,
+  "moved_xy_m": 0.0318,
+  "tilt_deg": 0.0,
+  "max_lift_m": 0.0006,
+  "approached": true,
+  "knocked_over": false
+}

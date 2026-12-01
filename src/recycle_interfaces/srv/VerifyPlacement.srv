@@ -1,0 +1,6 @@
+# 놓은 뒤 물체가 수거함 안에 들어갔는지 확인한다
+string run_id
+string bin_id
+---
+string result        # success | fail | unknown
+string evidence

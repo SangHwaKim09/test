@@ -1,0 +1,7 @@
+# 종류 → 수거함 대응표 (LLM이 아니라 이 표가 수거함을 정한다)
+task_manager:
+  ros__parameters:
+    bins:
+      can: bin_can
+      pet: bin_pet
+      carton: bin_paper   # 종이팩 → 종이 수거함 (에셋 binType paper)

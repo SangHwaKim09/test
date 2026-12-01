@@ -1,0 +1,11 @@
+{
+  "item": "pet",
+  "instruction": "Pick up the plastic bottle and place it on the green square.",
+  "min_gap_m": 0.0024,
+  "first_within_2cm_step": 0,
+  "moved_xy_m": 0.0277,
+  "tilt_deg": 104.3,
+  "max_lift_m": 0.0525,
+  "approached": true,
+  "knocked_over": true
+}

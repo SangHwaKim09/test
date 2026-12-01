@@ -1,0 +1,11 @@
+{
+  "item": "can",
+  "instruction": "Pick up the can and place it on the green square.",
+  "min_gap_m": 0.0194,
+  "first_within_2cm_step": 2,
+  "moved_xy_m": 0.0,
+  "tilt_deg": 1.3,
+  "max_lift_m": 0.0,
+  "approached": true,
+  "knocked_over": false
+}

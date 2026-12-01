@@ -1,0 +1,11 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+# 대용량·비밀: 링크와 회차 ID만 results/runs.csv에 적는다
+results/bags/
+results/events/
+models/*
+!models/README.md
+*.env

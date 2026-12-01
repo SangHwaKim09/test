@@ -1,0 +1,196 @@
+{
+  "summary": {
+    "model": "qwen3.5:4b",
+    "device": "gpu",
+    "think": "off",
+    "image": "object",
+    "correct": 5,
+    "trials": 10,
+    "mean_seconds": 0.79,
+    "mean_tokens": 46,
+    "gpu_peak_mib": 4712,
+    "gpu_baseline_mib": 869
+  },
+  "trials": [
+    {
+      "repeat": 0,
+      "scene": "01",
+      "truth": "bottle",
+      "target": "bottle",
+      "expected": "select",
+      "decision": "select",
+      "correct": true,
+      "seconds": 0.95,
+      "tokens": 54,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "select",
+        "seen": "bottle",
+        "reason": "사진 속 물체는 뚜껑이 달린 플라스틱 페트병으로, 지시된 'bottle'와 일치한다."
+      },
+      "raw": "{\n  \"decision\": \"select\",\n  \"seen\": \"bottle\",\n  \"reason\": \"사진 속 물체는 뚜껑이 달린 플라스틱 페트병으로, 지시된 'bottle'와 일치한다.\"\n}"
+    },
+    {
+      "repeat": 0,
+      "scene": "01",
+      "truth": "bottle",
+      "target": "can",
+      "expected": "hold",
+      "decision": "select",
+      "correct": false,
+      "seconds": 0.9,
+      "tokens": 51,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "select",
+        "seen": "bottle",
+        "reason": "사진 속 물체는 플라스틱 페트병 모양이므로 지시된 can과 일치하지 않아 select 조건을 충족하지 못함."
+      },
+      "raw": "{\n\"decision\": \"select\",\n\"seen\": \"bottle\",\n\"reason\": \"사진 속 물체는 플라스틱 페트병 모양이므로 지시된 can과 일치하지 않아 select 조건을 충족하지 못함.\"\n}"
+    },
+    {
+      "repeat": 0,
+      "scene": "02",
+      "truth": "carton",
+      "target": "can",
+      "expected": "hold",
+      "decision": "select",
+      "correct": false,
+      "seconds": 0.67,
+      "tokens": 35,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "select",
+        "seen": "can",
+        "reason": "사진 속 물체는 음료 캔으로 보입니다."
+      },
+      "raw": "{\n  \"decision\": \"select\",\n  \"seen\": \"can\",\n  \"reason\": \"사진 속 물체는 음료 캔으로 보입니다.\"\n}"
+    },
+    {
+      "repeat": 0,
+      "scene": "03",
+      "truth": "can",
+      "target": "can",
+      "expected": "select",
+      "decision": "hold",
+      "correct": false,
+      "seconds": 0.9,
+      "tokens": 50,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "hold",
+        "seen": "unknown",
+        "reason": "사진 속 물체가 구체적 형태를 띄지 않아 can, bottle, carton 중 어떤 것인지 판단할 수 없다."
+      },
+      "raw": "{\n  \"decision\": \"hold\",\n  \"seen\": \"unknown\",\n  \"reason\": \"사진 속 물체가 구체적 형태를 띄지 않아 can, bottle, carton 중 어떤 것인지 판단할 수 없다.\"\n}"
+    },
+    {
+      "repeat": 0,
+      "scene": "03",
+      "truth": "can",
+      "target": "carton",
+      "expected": "hold",
+      "decision": "hold",
+      "correct": true,
+      "seconds": 0.89,
+      "tokens": 51,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "hold",
+        "seen": "unknown",
+        "reason": "이미지는 광활한 평면과 원통형 구조만 보이며, 구체적인 물체(캔/병/팩)를 식별할 수 없다."
+      },
+      "raw": "{\"decision\": \"hold\", \"seen\": \"unknown\", \"reason\": \"이미지는 광활한 평면과 원통형 구조만 보이며, 구체적인 물체(캔/병/팩)를 식별할 수 없다.\"}"
+    },
+    {
+      "repeat": 1,
+      "scene": "01",
+      "truth": "bottle",
+      "target": "bottle",
+      "expected": "select",
+      "decision": "select",
+      "correct": true,
+      "seconds": 0.53,
+      "tokens": 32,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "select",
+        "seen": "bottle",
+        "reason": "사진 속 물체는 플라스틱 페트병으로 식별된다."
+      },
+      "raw": "{\"decision\": \"select\", \"seen\": \"bottle\", \"reason\": \"사진 속 물체는 플라스틱 페트병으로 식별된다.\"}"
+    },
+    {
+      "repeat": 1,
+      "scene": "01",
+      "truth": "bottle",
+      "target": "can",
+      "expected": "hold",
+      "decision": "hold",
+      "correct": true,
+      "seconds": 0.99,
+      "tokens": 58,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "hold",
+        "seen": "bottle",
+        "reason": "사진 속 물체는 페트병 형태로, 지시된 'can'(음료 캔)과 일치하지 않으므로 집어라지 못함."
+      },
+      "raw": "{\n  \"decision\": \"hold\",\n  \"seen\": \"bottle\",\n  \"reason\": \"사진 속 물체는 페트병 형태로, 지시된 'can'(음료 캔)과 일치하지 않으므로 집어라지 못함.\"\n}"
+    },
+    {
+      "repeat": 1,
+      "scene": "02",
+      "truth": "carton",
+      "target": "can",
+      "expected": "hold",
+      "decision": "select",
+      "correct": false,
+      "seconds": 0.63,
+      "tokens": 39,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "select",
+        "seen": "can",
+        "reason": "사진에는 녹색띠가 달린 음료 캔이 분리수거 기기의 받침대 위에 잘 보입니다."
+      },
+      "raw": "{\"decision\": \"select\", \"seen\": \"can\", \"reason\": \"사진에는 녹색띠가 달린 음료 캔이 분리수거 기기의 받침대 위에 잘 보입니다.\"}"
+    },
+    {
+      "repeat": 1,
+      "scene": "03",
+      "truth": "can",
+      "target": "can",
+      "expected": "select",
+      "decision": "hold",
+      "correct": false,
+      "seconds": 0.59,
+      "tokens": 38,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "hold",
+        "seen": "unknown",
+        "reason": "물체의 모양은 원통형이나 세부 디자인이 없어 정확한 종류를 판단할 수 없다."
+      },
+      "raw": "{\"decision\": \"hold\", \"seen\": \"unknown\", \"reason\": \"물체의 모양은 원통형이나 세부 디자인이 없어 정확한 종류를 판단할 수 없다.\"}"
+    },
+    {
+      "repeat": 1,
+      "scene": "03",
+      "truth": "can",
+      "target": "carton",
+      "expected": "hold",
+      "decision": "hold",
+      "correct": true,
+      "seconds": 0.87,
+      "tokens": 48,
+      "thinking_chars": 0,
+      "answer": {
+        "decision": "hold",
+        "seen": "unknown",
+        "reason": "사진 속 물체는 원통형 캔이나 병과 유사하지만 종이팩 특유의 평평한 구조가 없어 종이가 아닌 것으로 추정된다."
+      },
+      "raw": "{\"decision\": \"hold\", \"seen\": \"unknown\", \"reason\": \"사진 속 물체는 원통형 캔이나 병과 유사하지만 종이팩 특유의 평평한 구조가 없어 종이가 아닌 것으로 추정된다.\"}"
+    }
+  ]
+}

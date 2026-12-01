@@ -1,0 +1,9 @@
+# 현재 카메라 영상에서 물체 후보를 찾는다
+string run_id
+---
+bool success
+string message
+recycle_interfaces/ObjectCandidate[] candidates
+# 차체 진행 경로(|y| < 0.16 m) 안 가장 가까운 장애물까지 x [m] (base_link 기준, 없으면 9.9)
+float32 clearance_low    # 카메라 아래 높이(z < 0.06 m): 받침대·상자 앞면 → 차체 앞면과 비교
+float32 clearance_high   # 그 위(0.06~0.30 m): 물체·벽 → 카메라 앞면과 비교
